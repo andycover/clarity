@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "clarity"
+version = "0.1.0"
+description = "Probabilistic Decision & System Explorer — modular toolkit for uncertainty-aware modeling, simulation, and decision support."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Your Name", email = "you@example.com"}
+]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "ruff>=0.1",
+    "mypy>=1.7",
+]
+viz = [
+    "matplotlib>=3.8",
+    "plotly>=5.18",
+]
+app = [
+    "streamlit>=1.28",
+]
+accel = [
+    "jax>=0.4",
+    "numba>=0.58",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/clarity"
+Documentation = "https://github.com/yourusername/clarity#readme"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/clarity"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
